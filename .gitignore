@@ -2,3 +2,4 @@ bin
 *.bak
 .old
 .pprof
+vmlinux.h
