@@ -1,0 +1,38 @@
+services:
+  # probex:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   image: probex-ebpf:1.0.3
+  #   privileged: true
+  #   volumes:
+  #     - /sys/kernel/debug:/sys/kernel/debug:rw
+  #     - /sys/kernel/btf:/sys/kernel/btf:ro
+  #     - /lib/modules:/lib/modules:ro
+  #     - /usr/src:/usr/src:ro
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #     - /proc:/proc:ro
+  #   pid: host
+  #   environment:
+  #     - DOCKER_HOST=unix:///var/run/docker.sock
+  #   command: ./bin/probex
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    volumes:
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+        

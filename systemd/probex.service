@@ -1,0 +1,5 @@
+[Unit] Description=Probex eBPF Monitoring Service Documentation=https://github.com/persys-dev/probex After=network.target docker.service Requires=docker.service
+
+[Service] ExecStart=/usr/local/bin/probex WorkingDirectory=/usr/local/probex Environment="PROBEX_CONFIG_PATH=/etc/probex/config.json" Restart=always RestartSec=5 User=root AmbientCapabilities=CAP_SYS_ADMIN CAP_NET_ADMIN StandardOutput=journal StandardError=journal
+
+[Install] WantedBy=multi-user.target

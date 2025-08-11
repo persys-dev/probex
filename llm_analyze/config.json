@@ -1,0 +1,15 @@
+{
+  "llm": {
+    "provider": "ollama",
+    "endpoint": "http://localhost:11434/api/generate",
+    "model": "mistral",
+    "api_key_env": "XAI_API_KEY"
+  },
+  "metrics_url": "http://localhost:8080/metrics/json",
+  "log_file": "/probex/probex.log",
+  "strace_pid": 2132,
+  "probe_output_path": "/etc/probex/probes.json",
+  "remediation_script_path": "/tmp/remediate.sh",
+  "enable_remediation": true,
+  "enable_probe_generation": true
+}

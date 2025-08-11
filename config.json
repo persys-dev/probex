@@ -1,0 +1,7 @@
+{
+  "process_filter": ["server", "redis", "nginx"],
+  "container_filter": ["reverse-proxy"],
+  "interval_ms": 5000,
+  "port": ":8080",
+  "cache_ttl_seconds": 60
+}
